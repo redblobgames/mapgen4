@@ -1,5 +1,6 @@
 {
     "compilerOptions": {
+        "strict": false,
         "target": "esnext",
         "module": "bundler",
         "moduleResolution": "nodenext",
