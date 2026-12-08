@@ -109,10 +109,11 @@ class WebGLWrapper {
             bind() {
                 gl.bindTexture(gl.TEXTURE_2D, texture);
             },
-            activate(register: GLint, uniform: WebGLUniformLocation) {
-                if (register < gl.TEXTURE0 || register >= gl.TEXTURE7) throw "invalid texture register";
-                gl.uniform1i(uniform, register - gl.TEXTURE0);
-                gl.activeTexture(register);
+            activate(textureUnit: GLint, uniform: WebGLUniformLocation) {
+                let register = textureUnit - gl.TEXTURE0;
+                if (register < 0 || register >= 8) throw `invalid texture register ${register}`;
+                gl.uniform1i(uniform, register);
+                gl.activeTexture(textureUnit);
                 this.bind();
             }
         };
