@@ -35,7 +35,7 @@ type Texture = {
 }
 
 type Framebuffer = {
-    id: WebGLFramebuffer;
+    id: WebGLFramebuffer | null;
     texture: Texture | null;
     depth: boolean;
     bind(): void;
