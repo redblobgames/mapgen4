@@ -49,7 +49,7 @@ class WebGLWrapper {
     constructor (canvas: HTMLCanvasElement) {
         this.gl = canvas.getContext('webgl2') as WebGL2RenderingContext;
         if (!this.gl) { alert("This project requires WebGL 2."); return; }
-        canvas.addEventListener('webglcontextlost', () => console.error("This project not handle WebGL context loss"));
+        canvas.addEventListener('webglcontextlost', () => console.error("This project does not handle WebGL context loss"));
         const ext_color_buffer_float = this.gl.getExtension('EXT_color_buffer_float'); // 99.93% support
         if (!ext_color_buffer_float) { alert("This project requires WebGL2 EXT_color_buffer_float"); }
     }
